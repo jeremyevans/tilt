@@ -45,6 +45,15 @@
 #     </body>
 #     </html>
 #
+# === Options
+#
+# ==== <tt>:restrict_scope_methods => true|false</tt>
+#
+# Set <tt>true</tt> to make tags that are not defined as locals only call
+# scope methods that are not public methods of Object (such as +inspect+,
+# +instance_variables+, and +freeze+). Use this when template authors are
+# not trusted. Default is false.
+#
 # === See also
 #
 # * {Radius}[http://radius.rubyforge.org]
@@ -75,8 +84,16 @@ module Tilt
       end
     end
 
+    # Context used with the :restrict_scope_methods option.
+    class RestrictedContextClass < ContextClass
+      def tag_missing(name, attributes)
+        raise Radius::UndefinedTagError, name if Object.public_method_defined?(name)
+        super
+      end
+    end
+
     def evaluate(scope, locals, &block)
-      context = ContextClass.new
+      context = (@options[:restrict_scope_methods] ? RestrictedContextClass : ContextClass).new
       context.tilt_scope = scope
       context.define_tag("yield", &block) if block
       locals.each do |tag, value|

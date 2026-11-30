@@ -22,6 +22,17 @@ checked_describe 'tilt/rst-pandoc' do
     assert_equal "<p>HELLO &lt;blink&gt;WORLD&lt;/blink&gt;</p>", template.render
   end
 
+  it "does not read local files" do
+    [".. include:: #{__FILE__}\n   :literal:\n", ".. csv-table:: t\n   :file: #{__FILE__}\n"].each do |src|
+      output = begin
+        Tilt::RstPandocTemplate.new { |t| src }.render
+      rescue RuntimeError
+        ''
+      end
+      refute_includes output, "checked_describe"
+    end
+  end
+
   it "sets allows_script metadata set to false" do
     assert_equal false, Tilt::RstPandocTemplate.new { |t| "Hello World!\n============" }.metadata[:allows_script]
   end

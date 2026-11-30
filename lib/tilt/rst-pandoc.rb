@@ -11,6 +11,9 @@
 # is an application written in Haskell, with a Ruby wrapper provided by the
 # {pandoc-ruby}[https://github.com/alphabetum/pandoc-ruby] gem.
 #
+# Pandoc is run with <tt>--sandbox</tt>, so directives such as <tt>include</tt>
+# cannot read local files. This requires Pandoc 2.15+.
+#
 # === Example
 #
 #     Hello Rst Templates
@@ -29,5 +32,5 @@ require_relative 'pandoc'
 rst = {:f => "rst"}.freeze
 
 Tilt::RstPandocTemplate = Tilt::StaticTemplate.subclass do
-  PandocRuby.new(@data, rst).to_html.strip
+  PandocRuby.new(@data, rst, :sandbox).to_html.strip
 end

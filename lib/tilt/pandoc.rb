@@ -53,13 +53,14 @@ Tilt::PandocTemplate = Tilt::StaticTemplate.subclass do
   # Leave other hash keys untouched
   pandoc_options = []
   from = "markdown"
+  escape_html = false
   smart_extension = "-smart"
   @options.each do |k,v|
     case k
     when :smartypants
       smart_extension = "+smart" if v
     when :escape_html
-      from = "markdown-raw_html" if v
+      escape_html = true if v
     when :commonmark
       from = "commonmark" if v
     when :markdown_strict
@@ -74,6 +75,11 @@ Tilt::PandocTemplate = Tilt::StaticTemplate.subclass do
         pandoc_options << { k => v }
       end
     end
+  end
+  if escape_html
+    # pandoc's commonmark reader ignores -raw_html, so it cannot honor :escape_html
+    raise ArgumentError, ":escape_html is not supported with :commonmark" if from == "commonmark"
+    from += "-raw_html-raw_attribute"
   end
   pandoc_options << { :f => from + smart_extension }
 

@@ -25,6 +25,22 @@ checked_describe 'tilt/pandoc' do
 
   # Pandoc has tons of additional markdown features (see http://pandoc.org/README.html#pandocs-markdown).
   # The it for footnotes should be seen as a general representation for all of them.
+  it "stripping raw attribute HTML when :escape_html is set" do
+    template = Tilt::PandocTemplate.new(:escape_html => true) { |t| "```{=html}\n<script>x</script>\n```\n\nA `<b>B</b>`{=html}" }
+    refute_includes template.render, "<script"
+    refute_includes template.render, "<b>"
+  end
+
+  it "stripping HTML when :escape_html is set regardless of option order" do
+    template = Tilt::PandocTemplate.new(:escape_html => true, :markdown_strict => true) { |t| "HELLO <blink>WORLD</blink>" }
+    refute_includes template.render, "<blink>"
+  end
+
+  it "raises for :escape_html with :commonmark" do
+    assert_raises(ArgumentError) { Tilt::PandocTemplate.new(:escape_html => true, :commonmark => true) { |t| "x" } }
+    assert_raises(ArgumentError) { Tilt::PandocTemplate.new(:commonmark => true, :escape_html => true) { |t| "x" } }
+  end
+
   # use markdown_strict => true to disable additional markdown features
   it "generates footnotes" do
     with_utf8_default_encoding do

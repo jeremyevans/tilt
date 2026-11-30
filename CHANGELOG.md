@@ -1,5 +1,6 @@
 ## master
 
+* Make PandocTemplate :escape_html disable raw attributes, apply regardless of option order, and raise with :commonmark (Zac)
 * Do not change the encoding of the generated source code while checking it for a magic comment, fixing a race on first render in multithreaded code (UweKubosch)
 * Remove eval usage from Mapping#lazy_load (jeremyevans)
 * Do not allow a locals_keys entry that is not a string or a symbol (jeremyevans)

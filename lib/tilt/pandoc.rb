@@ -4,27 +4,27 @@
 #
 # {Markdown}[http://daringfireball.net/projects/markdown/syntax] is a
 # lightweight markup language, created by John Gruber and Aaron Swartz.
-# For any markup that is not covered by Markdown’s syntax, HTML is used.
+# For any markup that is not covered by Markdown's syntax, HTML is used.
 # Marking up plain text with Markdown markup is easy and Markdown
 # formatted texts are readable.
 #
 # === Example
 #
-#     Hello Markdown Templates
-#     ========================
+#   Hello Markdown Templates
+#   ========================
 #
-#     Hello World. This is a paragraph.
+#   Hello World. This is a paragraph.
 #
 # === Usage
 #
 # To wrap a Markdown formatted document with a layout:
 #
-#     layout = Tilt['erb'].new do
-#       "<!doctype html><title></title><%= yield %>"
-#     end
-#     data = Tilt['md'].new { "# hello tilt" }
-#     layout.render { data.render }
-#     # => "<!doctype html><title></title><h1>hello tilt</h1>\n"
+#   layout = Tilt['erb'].new do
+#     "<!doctype html><title></title><%= yield %>"
+#   end
+#   data = Tilt['md'].new { "# hello tilt" }
+#   layout.render { data.render }
+#   # => "<!doctype html><title></title><h1>hello tilt</h1>\n"
 #
 # === Options
 #
@@ -36,6 +36,19 @@
 #
 # Set <tt>true</tt> disallow raw HTML in Markdown contents. HTML is converted to
 # literal text by escaping <tt><</tt> characters.
+#
+# ==== <tt>:commonmark => true|false</tt>
+#
+# Set <tt>true</tt> to use commonmark as the format.
+#
+# ==== <tt>:markdown_strict => true|false</tt>
+#
+# Set <tt>true</tt> to use markdown_strict as the format.
+#
+# ==== Other options
+#
+# <tt>true</tt> values pass the key as an argument. <tt>false</tt> values are ignored.
+# Other values pass the key as a long option, with the value as the option value.
 #
 # === See also
 #

@@ -22,14 +22,17 @@ checked_describe 'tilt/rst-pandoc' do
     assert_equal "<p>HELLO &lt;blink&gt;WORLD&lt;/blink&gt;</p>", template.render
   end
 
-  it "does not read local files" do
-    [".. include:: #{__FILE__}\n   :literal:\n", ".. csv-table:: t\n   :file: #{__FILE__}\n"].each do |src|
-      output = begin
-        Tilt::RstPandocTemplate.new { |t| src }.render
+  it "does not read local files if :sandbox option is used" do
+    [".. include:: #{__FILE__}\n   :literal:\n", ".. csv-table:: t\n   :file: #{__FILE__}.csv\n"].each do |src|
+      assert_includes(Tilt::RstPandocTemplate.new { |t| src }.render, "checked_describe")
+
+      begin
+        output = Tilt::RstPandocTemplate.new(sandbox: true) { |t| src }.render
       rescue RuntimeError
         ''
+      else
+        refute_includes output, "checked_describe"
       end
-      refute_includes output, "checked_describe"
     end
   end
 

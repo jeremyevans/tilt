@@ -1,4 +1,4 @@
-## 2.9.0 (2026-12-01)
+## 2.10.0 (2026-12-01)
 
 * Support :sandbox option for in RstPandocTemplate, so RST directives cannot read local files (Zac, jeremyevans)
 * Support :restrict_scope_methods option in RadiusTemplate, to not allow tags to call public Object methods on the scope (Zac)

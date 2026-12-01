@@ -254,6 +254,18 @@ describe 'Tilt::Mapping' do
     end
   end
 
+  it "raises TypeError if class name refers to non-module constant" do
+    @mapping.register_lazy 'Tilt::VERSION', 'my_template', 'mt'
+
+    @mapping.define_singleton_method(:require) do |file|
+      # do nothing
+    end
+
+    assert_raises(TypeError) do
+      @mapping['hello.mt']
+    end
+  end
+
   describe "#templates_for" do
     before do
       @mapping.register _Stub, 'a'

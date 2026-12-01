@@ -400,6 +400,30 @@ Template compilation is currently supported for these template engines:
 StringTemplate, ERB, Erubi, Herb, Etanni, Haml, Nokogiri, Builder, CSV,
 Prawn, and Yajl.
 
+Untrusted Input
+---------------
+
+The following templates are designed to support untrusted input, meaning that
+malicious template input should not cause harm to the system executing the
+template:
+
+* LiquidTemplate
+* PlainTemplate
+* RadiusTemplate (be aware that this allows calling arbitrary methods on
+  the scope, unless the `:restrict_scope_methods` option is given)
+
+Note that malicious template input can still result in malicious output (e.g.
+XSS vulnerabilities), even with these templates.
+
+If there are cases where one of these templates allows malicious template
+input to cause security problems for the system executing the template, they
+will be treated as security issues, either in tilt or in the underlying
+template library, depending on the root cause of the issue.
+
+For all other templates, you should not provide untrusted input, and any
+case where untrusted input is provided is assumed to be a security issue
+in the application using tilt, not a security issue in tilt itself.
+
 LICENSE
 -------
 

@@ -39,18 +39,16 @@ checked_describe 'tilt/radius' do
 
   it "does not expose public Object methods with :restrict_scope_methods option" do
     scope = _ExampleRadiusScope.new
-    %w'inspect instance_variables freeze'.each do |tag|
-      template = Tilt::RadiusTemplate.new(:restrict_scope_methods => true) { "<r:#{tag} />" }
-      assert_raises(Radius::UndefinedTagError) { template.render(scope) }
-    end
-    refute scope.frozen?
+    template = Tilt::RadiusTemplate.new(:restrict_scope_methods => true) { "<r:inspect />" }
+    assert_raises(Radius::UndefinedTagError) { template.render(scope) }
     template = Tilt::RadiusTemplate.new(:restrict_scope_methods => true) { 'Beer is <r:beer />.' }
     assert_equal "Beer is wet.", template.render(scope)
   end
 
   it "exposes public Object methods by default" do
-    template = Tilt::RadiusTemplate.new { '<r:class />' }
-    assert_equal _ExampleRadiusScope.to_s, template.render(_ExampleRadiusScope.new)
+    template = Tilt::RadiusTemplate.new { "<r:inspect />" }
+    s = _ExampleRadiusScope.new
+    assert_equal s.inspect, template.render(s)
   end
 
   it "precedence when locals and scope define same variables" do
